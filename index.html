@@ -50,6 +50,18 @@
     .guide table.ex tr.tot td { font-weight: 700; color: #1B4332; background: #F1F6F3; border-top: 2px solid #1B4332; }
     .guide .note { font-size: 11.5px; color: #475569; background: #F4F6F8; border: 1px solid #E2E8F0; padding: 8px 12px; margin-top: 10px; }
   </style>
+<script>
+    // Immagini: se un file non si trova nella stessa cartella della pagina, si cerca in images/ (e viceversa).
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (!t || t.tagName !== 'IMG' || t.dataset.fb) return;
+      var src = t.getAttribute('src') || '';
+      if (/^(https?:|data:|blob:)/.test(src)) return;
+      t.dataset.fb = '1';
+      e.stopPropagation();
+      t.src = src.indexOf('images/') === 0 ? src.slice(7) : 'images/' + src;
+    }, true);
+  </script>
 </head>
 <body class="bg-white text-ink selection:bg-brand selection:text-white">
 
@@ -69,7 +81,7 @@
       <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
         <a href="#palazzo" class="px-3 py-2 text-ink hover:text-brand hover:bg-pearl transition-colors whitespace-nowrap">Il Palazzo</a>
         <a href="#zona" class="px-3 py-2 text-ink hover:text-brand hover:bg-pearl transition-colors whitespace-nowrap">La Zona</a>
-        <a href="#stato-attuale" class="px-3 py-2 text-ink hover:text-brand hover:bg-pearl transition-colors whitespace-nowrap">Stato Attuale</a>
+        <a href="#stato-attuale" class="px-3 py-2 text-ink hover:text-brand hover:bg-pearl transition-colors whitespace-nowrap">Stato di Fatto</a>
         <a href="#progetto" class="px-3 py-2 text-ink hover:text-brand hover:bg-pearl transition-colors whitespace-nowrap">Proposta Progettuale</a>
         <a href="#dati-metrature" class="px-3 py-2 text-ink hover:text-brand hover:bg-pearl transition-colors whitespace-nowrap">Dati e Metrature</a>
         <a href="#contatti" class="px-3 py-2 text-ink hover:text-brand hover:bg-pearl transition-colors whitespace-nowrap">Contatti</a>
@@ -86,7 +98,7 @@
     <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-line px-4 py-3 space-y-1">
       <a href="#palazzo" onclick="toggleMobileMenu()" class="block px-3 py-2 text-sm font-medium hover:bg-pearl">Il Palazzo</a>
       <a href="#zona" onclick="toggleMobileMenu()" class="block px-3 py-2 text-sm font-medium hover:bg-pearl">La Zona</a>
-      <a href="#stato-attuale" onclick="toggleMobileMenu()" class="block px-3 py-2 text-sm font-medium hover:bg-pearl">Stato Attuale</a>
+      <a href="#stato-attuale" onclick="toggleMobileMenu()" class="block px-3 py-2 text-sm font-medium hover:bg-pearl">Stato di Fatto</a>
       <a href="#progetto" onclick="toggleMobileMenu()" class="block px-3 py-2 text-sm font-medium hover:bg-pearl">Proposta Progettuale</a>
       <a href="#dati-metrature" onclick="toggleMobileMenu()" class="block px-3 py-2 text-sm font-medium hover:bg-pearl">Dati e Metrature</a>
       <a href="#contatti" onclick="toggleMobileMenu()" class="block px-3 py-2 text-sm font-medium text-brand hover:bg-pearl">Contatti</a>
@@ -548,7 +560,7 @@
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
-          <div class="font-mono-tech text-xs uppercase tracking-widest text-brand font-semibold mb-2">03 / Rilievo dello Stato Attuale — Via San Gaudenzio 21, 28100 - Novara &amp; Via Pier Lombardo (Tavole 01–09)</div>
+          <div class="font-mono-tech text-xs uppercase tracking-widest text-brand font-semibold mb-2">03 / Rilievo dello Stato di Fatto — Via San Gaudenzio 21, 28100 - Novara &amp; Via Pier Lombardo (Tavole 01–09)</div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Stato di Fatto — Planimetrie Esistente</h2>
           <p class="text-sm text-muted mt-2 max-w-2xl">Le 9 tavole del complesso: prima l'edificio di Via San Gaudenzio (6 livelli), poi l'edificio di Via Pier Lombardo (3 livelli). Alterna tra <em>Piante dell'esistente</em> e <em>Piante senza tramezzi</em>.</p>
         </div>
@@ -740,7 +752,7 @@
               <div class="p-3 border border-line bg-pearl/50"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Sede Agenzia</div><a href="https://maps.google.com/maps?t=k&q=Via+della+Rocca+29%2Fa,+10123+Torino+TO&z=18" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-ink hover:text-brand hover:underline inline-flex items-center gap-1">Via della Rocca 29/a, 10123 - Torino ↗</a></div>
               <div class="p-3 border border-line bg-pearl/50"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Sito Web Ufficiale</div><a href="https://www.dhomet.com" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-brand hover:underline inline-flex items-center gap-1 whitespace-nowrap">www.dhomet.com <i data-lucide="external-link" class="w-3 h-3"></i></a></div>
               <div class="p-3 border border-line"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Telefono Diretto</div><a href="tel:+390110262860" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-brand hover:underline whitespace-nowrap">+39 011 0262860</a></div>
-              <div class="p-3 border border-line"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Email Commerciale</div><a href="mailto:info@dhomet.com" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-ink hover:text-brand whitespace-nowrap">info@dhomet.com</a></div>
+              <div class="p-3 border border-line"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Email Commerciale</div><a href="mailto:info@dhomet.com" target="_blank" rel="noopener" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-ink hover:text-brand whitespace-nowrap">info@dhomet.com</a></div>
             </div>
           </div>
           <div class="pt-3.5 border-t border-line flex flex-col sm:flex-row gap-3">
@@ -763,7 +775,7 @@
               <div class="p-3 border border-line bg-white"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Sede Studio & Comunicazioni Tecniche</div><a href="https://maps.google.com/maps?t=k&q=Corso+Duca+degli+Abruzzi+27,+10129+Torino&z=18" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-ink hover:text-brand hover:underline inline-flex items-center gap-1">Corso Duca degli Abruzzi 27, 10129 - Torino ↗</a></div>
               <div class="p-3 border border-line bg-white"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Oggetto Intervento</div><a href="https://maps.google.com/maps?t=k&q=Via+San+Gaudenzio+21,+28100+Novara+NO&z=19" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-ink hover:text-brand hover:underline inline-flex items-center gap-1">Via San Gaudenzio 21, 28100 - Novara ↗</a></div>
               <div class="p-3 border border-line bg-white"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Telefono Diretto</div><a href="tel:+393493416640" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-brand hover:underline whitespace-nowrap">+39 349 3416640</a></div>
-              <div class="p-3 border border-line bg-white"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Email Studio</div><a href="mailto:bragacrotti@gmail.com" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-ink hover:text-brand whitespace-nowrap">bragacrotti@gmail.com</a></div>
+              <div class="p-3 border border-line bg-white"><div class="font-mono-tech text-[10px] uppercase text-muted mb-0.5">Email Studio</div><a href="mailto:bragacrotti@gmail.com" target="_blank" rel="noopener" class="font-mono-tech text-xs sm:text-[13px] font-semibold text-ink hover:text-brand whitespace-nowrap">bragacrotti@gmail.com</a></div>
             </div>
           </div>
           <div class="pt-3.5 border-t border-line">
@@ -809,7 +821,7 @@
           <button onclick="zoomLightbox(0.25)" class="p-1.5 hover:bg-slate-700 cursor-pointer" title="Aumenta Zoom"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
           <button onclick="resetLightboxZoom()" class="px-2 py-1.5 border-l border-slate-600 font-mono-tech text-xs hover:bg-slate-700 cursor-pointer">1:1</button>
         </div>
-        <button id="lb-download-btn" onclick="downloadActiveLightboxAsset()" class="inline-flex items-center gap-1.5 bg-brand hover:bg-brand-hover text-white text-xs font-semibold px-3 py-1.5 cursor-pointer"><i data-lucide="download" class="w-4 h-4"></i><span class="hidden sm:inline">Scarica</span></button>
+        <button id="lb-download-btn" onclick="downloadActiveLightboxAsset()" class="inline-flex items-center gap-1.5 bg-brand hover:bg-brand-hover text-white text-xs font-semibold px-3 py-1.5 cursor-pointer"><i data-lucide="download" class="w-4 h-4"></i><span class="hidden sm:inline">Scarica Planimetria</span></button>
         <button onclick="closeLightbox()" class="p-1.5 border border-slate-600 hover:bg-slate-700 text-white cursor-pointer" aria-label="Chiudi"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
     </div>
@@ -940,7 +952,7 @@
         </div>
         <p id="dfError" class="hidden text-sm font-semibold text-red-700"></p>
         <button type="submit" id="dfSubmit" class="w-full bg-brand hover:bg-brand-hover disabled:opacity-60 text-white font-semibold text-sm py-3 transition-colors cursor-pointer">Invia richiesta</button>
-        <p class="text-[11px] text-muted text-center">Oppure scrivi direttamente a <a href="mailto:info@dhomet.com?subject=Palazzo%20San%20Gaudenzio%20-%20Informazioni%20commerciali" class="text-brand font-semibold hover:underline">DHOMET</a> o a <a href="mailto:bragacrotti@gmail.com?subject=Palazzo%20San%20Gaudenzio%20-%20Informazioni%20tecniche" class="text-brand font-semibold hover:underline">CROTTI STP</a>.</p>
+        <p class="text-[11px] text-muted text-center">Oppure scrivi direttamente a <a href="mailto:info@dhomet.com?subject=Palazzo%20San%20Gaudenzio%20-%20Informazioni%20commerciali" target="_blank" rel="noopener" class="text-brand font-semibold hover:underline">DHOMET</a> o a <a href="mailto:bragacrotti@gmail.com?subject=Palazzo%20San%20Gaudenzio%20-%20Informazioni%20tecniche" target="_blank" rel="noopener" class="text-brand font-semibold hover:underline">CROTTI STP</a>.</p>
       </form>
       <div id="dossierSuccess" class="hidden py-6 text-center">
         <div class="w-12 h-12 bg-brand-tint text-brand border border-brand/30 flex items-center justify-center mx-auto mb-3"><i data-lucide="check" class="w-6 h-6"></i></div>
@@ -1048,6 +1060,7 @@
       { key: 'verande',        comp: 'Balconi e logge', cond: 'Verande/logge chiuse e abitabili', label: '80%', c: 0.80, o: '80%' },
       { key: 'terrazzi',       comp: 'Terrazzi', cond: 'Superficie del terrazzo', label: '35%', c: 0.35, o: '35%' },
       { key: 'ballatoio',      comp: 'Ballatoio comune', cond: 'Quota del ballatoio di accesso condiviso tra più unità', label: '50%', c: 0.50, o: '50%' },
+      { key: 'disimpegno',     comp: 'Spazi in comproprietà', cond: 'Se presenti: superficie divisa in parti uguali tra le unità interessate, quota contata come vano', label: '100%', c: 1.00, o: '100%' },
       { key: 'cantina_coll',   comp: 'Cantina, soffitta, solaio', cond: 'Collegata ai vani principali', label: '25%', c: 0.25, o: '25%' },
       { key: 'cantina_ncoll',  comp: 'Cantina, soffitta, solaio', cond: 'Non collegata', label: '20%', c: 0.20, o: '20%' },
       { key: 'box',            comp: 'Box auto', cond: '', label: '50%', c: 0.50, o: '50%' },
@@ -1064,6 +1077,7 @@
     // Specchietto S.U. — Superficie Utile (superficie calpestabile netta): elementi inclusi / esclusi.
     const SLP_RULES = [
       { key: 'abitabili', el: 'Superficie di pavimento dei locali, misurata al filo interno dei muri', comp: 'Locali dell\'unità', cond: 'Superficie di pavimento al filo interno dei muri, con altezza pari o superiore a 1,60 m', norma: 'Inclusi', inc: true },
+      { key: 'disimpegno', el: 'Quota degli spazi chiusi in comproprietà, se presenti (superficie divisa in parti uguali tra le unità interessate)', comp: 'Spazi in comproprietà', cond: 'Se presenti: quota di ciascuna unità, superficie divisa in parti uguali', norma: 'Inclusi', inc: true },
       { key: 'hbassa',    el: 'Parti di locale con altezza inferiore a 1,60 m', norma: 'Esclusi', inc: false },
       { key: 'muri',      el: 'Muri perimetrali e interni, pilastri, tramezzi', norma: 'Esclusi', inc: false },
       { key: 'sguinci',   el: 'Sguinci, vani di porte e finestre, nicchie', norma: 'Esclusi', inc: false },
@@ -1372,7 +1386,7 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
     function mqOrDash(n, has) { return has ? formatMq(n) : '—'; }
 
     // ---- Dati sotto le tavole: solo per la TAVOLA TECNICA (stessa logica di Via Sacchi 16) ----
-    const SCV_SHORT = { vani_comuni: 'muri in comune', balc_com_25: 'balconi', balc_com_ecc: 'balconi oltre 25 mq', balc_ncom_25: 'balconi', balc_ncom_ecc: 'balconi oltre 25 mq', verande: 'verande', cantina_coll: 'cantina', cantina_ncoll: 'cantina', box: 'box', posto_coperto: 'posto auto coperto', posto_scoperto: 'posto auto scoperto', giardino: 'giardino', giardino_ecc: 'giardino (eccedenza)', sgombero: 'locale sgombero', terrazzi: 'terrazzi', ballatoio: 'ballatoio', mansarda_rif: 'mansarda', mansarda_abit: 'mansarda abitabile', mansarda_hrid: 'mansarda h < 1,60 m' };
+    const SCV_SHORT = { vani_comuni: 'muri in comune', balc_com_25: 'balconi', balc_com_ecc: 'balconi oltre 25 mq', balc_ncom_25: 'balconi', balc_ncom_ecc: 'balconi oltre 25 mq', verande: 'verande', cantina_coll: 'cantina', cantina_ncoll: 'cantina', box: 'box', posto_coperto: 'posto auto coperto', posto_scoperto: 'posto auto scoperto', giardino: 'giardino', giardino_ecc: 'giardino (eccedenza)', sgombero: 'locale sgombero', terrazzi: 'terrazzi', ballatoio: 'ballatoio', disimpegno: 'spazi in comproprietà', mansarda_rif: 'mansarda', mansarda_abit: 'mansarda abitabile', mansarda_hrid: 'mansarda h < 1,60 m' };
     const SU_EXCL_RE = /balcon|terrazz|logg|cantin|box|posto auto|sottotett|soffitt|sgombero|soppalco/i;
     const mqR = n => Math.round(n * 100) / 100;
     function scvExplainUnit(u) {
@@ -1467,12 +1481,15 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
             <li><strong>Balconi e logge (${pct('balc_com_25')})</strong> — stesso coefficiente sia fino a 25 mq sia per l'eccedenza, comunicanti o no. Esempio: 10 mq × ${pct('balc_com_25')} = ${fmt(10 * C('balc_com_25'))}.</li>
             <li><strong>Terrazzi (${pct('terrazzi')})</strong> — esempio: 18 mq × ${pct('terrazzi')} = ${fmt(18 * C('terrazzi'))}.</li>
             <li><strong>Ballatoio comune (${pct('ballatoio')})</strong> — si conta la quota del ballatoio di accesso condiviso con altre unità. Esempio: quota di 4 mq × ${pct('ballatoio')} = ${fmt(4 * C('ballatoio'))}.</li>
+            <li><strong>Spazi in comproprietà (${pct('disimpegno')})</strong> — se uno spazio chiuso, per esempio un disimpegno, appartiene a più unità, la sua superficie si divide in parti uguali tra le proprietà interessate e ogni quota si conta come vano. Esempio: disimpegno di 6 mq comune a due unità → 3 mq a ciascuna.</li>
             <li><strong>Verande e logge chiuse e abitabili (${pct('verande')})</strong> — esempio: 8 mq × ${pct('verande')} = ${fmt(8 * C('verande'))}.</li>
             <li><strong>Cantina, soffitta, solaio</strong> — ${pct('cantina_coll')} se collegata ai vani principali, ${pct('cantina_ncoll')} se non collegata. Esempio: cantina non collegata di 6 mq × ${pct('cantina_ncoll')} = ${fmt(6 * C('cantina_ncoll'))}.</li>
             <li><strong>Box e posti auto</strong> — box ${pct('box')} (15 mq × ${pct('box')} = ${fmt(15 * C('box'))}); posto auto coperto ${pct('posto_coperto')}; posto auto scoperto ${pct('posto_scoperto')}.</li>
             <li><strong>Giardino o area scoperta</strong> — ${pct('giardino')} fino a una superficie pari a quella dell'unità, ${pct('giardino_ecc')} per la parte eccedente. Esempio: unità di 100 mq con giardino di 300 mq = 100 × ${pct('giardino')} + 200 × ${pct('giardino_ecc')} = ${fmt(100 * C('giardino') + 200 * C('giardino_ecc'))}.</li>
             <li><strong>Locali sgombero e sottotetti</strong> — soppalchi e sottotetti a uso sgombero (non abitabili) ${pct('sgombero')}, collegati o no. Esempio: soppalco di 22 mq × ${pct('sgombero')} = ${fmt(22 * C('sgombero'))}. Mansarda non abitabile ma rifinita e collegata ${pct('mansarda_rif')}; sottotetto abitabile con requisiti e collegamento ${pct('mansarda_abit')}, con le parti di altezza inferiore a 1,60 m al ${pct('mansarda_hrid')}.</li>
           </ul>
+          <h4>Arrotondamento</h4>
+          <p>Le superfici si arrotondano al metro quadro: da ,1 a ,4 per difetto, da ,5 a ,9 per eccesso (25,4 → 25 mq; 25,5 → 26 mq). Sotto 1 mq si conta 1 mq, locale per locale: quattro sottotetti da 0,3 mq valgono 4 × 1 mq.</p>
           <h4>Esempio di calcolo</h4>
           <table class="ex"><thead><tr><th>Componente</th><th class="n">Superficie</th><th class="n">Coeff.</th><th class="n">Risultato</th></tr></thead><tbody>${ex}<tr class="tot"><td colspan="3">S.C.V. totale</td><td class="n">${fmt(tot)}</td></tr></tbody></table>
           ${diffHtml()}<div class="note">${NORM_NOTE}</div>`;
@@ -1803,7 +1820,7 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
       btn.disabled = false;
       const okT = document.getElementById('dfOkTitle'), okP = document.getElementById('dfOkText');
       if (res.ok) { okT.textContent = 'Richiesta inviata'; okP.textContent = (target === 'tecnico' ? 'CROTTI STP' : 'DHOMET') + ' ti risponderà al più presto.'; }
-      else if (res.notConfigured) { okT.textContent = 'Accordo accettato'; okP.innerHTML = 'Ora puoi scaricare il dossier. L\'invio automatico della richiesta non è ancora attivo: per informazioni scrivi a <a href="mailto:info@dhomet.com" class="text-brand font-semibold">DHOMET</a> (info@dhomet.com) o a <a href="mailto:bragacrotti@gmail.com" class="text-brand font-semibold">CROTTI STP</a> (bragacrotti@gmail.com).'; }
+      else if (res.notConfigured) { okT.textContent = 'Accordo accettato'; okP.innerHTML = 'Ora puoi scaricare il dossier. L\'invio automatico della richiesta non è ancora attivo: per informazioni scrivi a <a href="mailto:info@dhomet.com" target="_blank" rel="noopener" class="text-brand font-semibold">DHOMET</a> (info@dhomet.com) o a <a href="mailto:bragacrotti@gmail.com" target="_blank" rel="noopener" class="text-brand font-semibold">CROTTI STP</a> (bragacrotti@gmail.com).'; }
       else { err.textContent = 'Invio non riuscito. Riprova tra poco o scrivi a info@dhomet.com.'; err.classList.remove('hidden'); return; }
       document.getElementById('dossierForm').classList.add('hidden');
       document.getElementById('dossierSuccess').classList.remove('hidden');
