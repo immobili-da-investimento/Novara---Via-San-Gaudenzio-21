@@ -49,7 +49,16 @@
     .guide table.ex td.n, .guide table.ex th.n { text-align: right; white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
     .guide table.ex tr.tot td { font-weight: 700; color: #1B4332; background: #F1F6F3; border-top: 2px solid #1B4332; }
     .guide .note { font-size: 11.5px; color: #475569; background: #F4F6F8; border: 1px solid #E2E8F0; padding: 8px 12px; margin-top: 10px; }
-  </style>
+      .navdd { position: relative; }
+    .navdd-menu { display: none; position: absolute; top: 100%; left: 0; min-width: 260px; background: #fff; border: 1px solid #CBD5E1; box-shadow: 0 8px 24px rgba(15,23,42,.08); padding: 6px 0; z-index: 50; }
+    .navdd-menu a { display: block; padding: 8px 14px; font-size: 13px; color: #0F172A; white-space: nowrap; }
+    .navdd-menu a:hover { background: #F4F6F8; color: #1B4332; }
+    @media (hover: hover) { .navdd:hover .navdd-menu, .navdd:focus-within .navdd-menu { display: block; } }
+    .navdd.open .navdd-menu { display: block; }
+    .navdd-caret { display: inline-block; margin-left: 4px; font-size: 9px; opacity: .6; }
+    .mob-sub { padding-left: 14px; border-left: 2px solid #F1F6F3; margin-left: 12px; }
+    [id^="sub-"] { scroll-margin-top: 84px; }
+</style>
 <script>
     // Immagini: se un file non si trova nella stessa cartella della pagina, si cerca in images/ (e viceversa).
     document.addEventListener('error', function (e) {
@@ -561,7 +570,7 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <div class="font-mono-tech text-xs uppercase tracking-widest text-brand font-semibold mb-2">03 / Rilievo dello Stato di Fatto — Via San Gaudenzio 21, 28100 - Novara &amp; Via Pier Lombardo (Tavole 01–09)</div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Stato di Fatto — Planimetrie Esistente</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Situazione Attuale — Planimetrie Esistente</h2>
           <p class="text-sm text-muted mt-2 max-w-2xl">Le 9 tavole del complesso: prima l'edificio di Via San Gaudenzio (6 livelli), poi l'edificio di Via Pier Lombardo (3 livelli). Alterna tra <em>Piante dell'esistente</em> e <em>Piante senza tramezzi</em>.</p>
         </div>
         <div class="inline-flex border border-line bg-white p-1 shrink-0" role="group">
@@ -594,12 +603,25 @@
     </div>
   </section>
 
+  <!-- 6b. SINGOLE UNITÀ IMMOBILIARI (nascosto finché PROJECT_UNITS è vuoto) -->
+  <section id="unita" class="hidden scroll-mt-16 bg-white border-b border-line py-14 lg:py-18">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <div class="font-mono-tech text-xs uppercase tracking-widest text-brand font-semibold mb-2">Proposta Progettuale · Planimetrie delle Unità</div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Singole Unità Immobiliari</h2>
+        <p class="text-sm text-muted mt-2 max-w-3xl">Per ogni unità la planimetria, i locali con le superfici, la S.C.V. e la S.U. Clicca sulla S.C.V. per vederne la composizione voce per voce.</p>
+      </div>
+      <div id="units-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
   <!-- 7. TABELLA RIASSUNTIVA DATI & SITUAZIONE LOCATIVA -->
   <section id="dati-metrature" class="scroll-mt-16 bg-pearl border-b border-line py-14 lg:py-18">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div>
         <div class="font-mono-tech text-xs uppercase tracking-widest text-brand font-semibold mb-2">05 / Situazione Locativa, Consistenza Attuale (4.704 mq) &amp; Quadro Sinottico di Progetto</div>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Dati & Metrature</h2>
+        <button type="button" onclick="downloadTablesPdf()" class="mt-4 inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white text-sm font-semibold px-4 py-2.5 cursor-pointer"><i data-lucide="file-down" class="w-4 h-4"></i><span>Scarica tutte le tabelle (PDF)</span><span class="font-normal text-white/80 text-xs" id="tablesPdfInfo">· 10 pagine · previa accettazione dell'accordo di riservatezza</span></button>
       </div>
 
       <div class="mb-6">
@@ -915,7 +937,7 @@
       <h3 class="text-xl font-bold text-ink mb-2">Richiedi Dossier Completo & Info</h3>
       <p class="text-sm text-muted mb-6">Operazione di ristrutturazione e vendita a cura di <strong>DHOMET Immobiliare</strong> (info@dhomet.com · +39 011 0262860); progettazione a cura di <strong>CROTTI STP</strong> (bragacrotti@gmail.com · +39 349 3416640).</p>
       <button type="button" onclick="downloadDossierPdf()" class="w-full mb-6 inline-flex items-center justify-between gap-3 bg-brand hover:bg-brand-hover text-white px-4 py-3 transition-colors cursor-pointer text-left">
-        <span class="flex items-center gap-3"><i data-lucide="file-down" class="w-5 h-5 shrink-0"></i><span><span class="block text-sm font-semibold">Scarica il dossier (PDF)</span><span class="block text-[11px] text-white/80">Versione provvisoria · 19 pagine · previa accettazione dell'accordo di riservatezza</span></span></span>
+        <span class="flex items-center gap-3"><i data-lucide="file-down" class="w-5 h-5 shrink-0"></i><span><span class="block text-sm font-semibold">Scarica il dossier (PDF)</span><span class="block text-[11px] text-white/80">Versione provvisoria · 29 pagine · previa accettazione dell'accordo di riservatezza</span></span></span>
         <i data-lucide="arrow-down-to-line" class="w-4 h-4 shrink-0"></i>
       </button>
       <div class="font-mono-tech text-[11px] uppercase tracking-wider text-muted mb-3">Oppure richiedi informazioni</div>
@@ -1394,6 +1416,28 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
       const parts = Object.entries(u.sup).filter(([, mq]) => Number(mq)).map(([k, mq]) => k === 'vani_int' ? `superficie lorda ${formatMq(mq)}` : `${formatMq(mqR(mq * (COEFF_BY_KEY[k] ? COEFF_BY_KEY[k].c : 0)))} (${COEFF_BY_KEY[k] ? COEFF_BY_KEY[k].o + ' ' : ''}${SCV_SHORT[k] || k})`);
       return `${u.name} ${parts.join(' + ')} = ${formatMq(mqR(unitScv(u)))}`;
     }
+    // composizione della S.C.V. senza nome e senza totale (colonna "Composizione S.C.V." delle tabelle di dettaglio)
+    function scvCompText(u) { return scvExplainUnit(u).slice(String(u.name).length).replace(/\s=\s[^=]*$/, '').trim(); }
+    // esempio di calcolo: la prima unità reale con le superfici; finché non ci sono, l'esempio generico
+    function scvExample() {
+      const u = PROJECT_UNITS.find(x => x.sup);
+      if (!u) return SCV_EXAMPLE;
+      return Object.entries(u.sup).filter(([, mq]) => Number(mq)).map(([k, mq]) => [k === 'vani_int' ? `${u.name} · superficie lorda` : `${u.name} · ${SCV_SHORT[k] || k}`, Number(mq), k]);
+    }
+    // ---- Singole unità: una scheda per unità; si attiva da sola quando PROJECT_UNITS contiene dati.
+    // Campi usati: name, floor (id di PROJECT_FLOORS), sup, slpSup, locali, img (planimetria colorata, facoltativa)
+    function renderUnits() {
+      const sec = document.getElementById('unita'); const grid = document.getElementById('units-grid');
+      if (!sec || !grid || !PROJECT_UNITS.length) return;
+      sec.classList.remove('hidden');
+      ['header nav', '#mobileMenu'].forEach(sel => { const m = document.querySelector(sel + ' a[href="#dati-metrature"]'); if (m && !document.querySelector(sel + ' a[href="#unita"]')) { const a = m.cloneNode(false); a.href = '#unita'; a.textContent = 'Singole Unità'; if (sel === '#mobileMenu') a.onclick = toggleMobileMenu; m.parentNode.insertBefore(a, m.closest('.navdd') || m); } });
+      grid.innerHTML = PROJECT_UNITS.map((u, i) => {
+        const fl = PROJECT_FLOORS.find(f => f.id === u.floor) || { label: '', building: 'SG' };
+        const pic = u.img ? `<img src="${u.img}" alt="Planimetria ${u.name}" class="w-full h-auto block bg-white" />` : `<div class="h-44 flex items-center justify-center text-xs text-muted bg-pearl">Planimetria in definizione</div>`;
+        const rooms = (u.locali || []).map(([n, mq]) => `<div class="flex justify-between gap-2 py-1 border-b border-dashed border-line text-xs"><span>${n}</span><span class="font-mono-tech font-semibold whitespace-nowrap">${formatMq(mq)}</span></div>`).join('');
+        return `<div class="bento-card bg-white flex flex-col"><div class="p-4 border-b border-line"><div class="font-mono-tech text-[11px] uppercase tracking-wider text-brand font-semibold">Unità ${String(i + 1).padStart(2, '0')} · ${BUILDINGS[fl.building].label} | ${pianoShort(fl.label)}</div><h3 class="text-lg font-bold text-ink mt-1">${u.name}</h3></div><div class="p-3 border-b border-line">${pic}</div><div class="p-4 space-y-3 flex-1">${rooms ? `<div>${rooms}</div>` : ''}<div class="grid grid-cols-2 gap-2"><button type="button" onclick="this.closest('.bento-card').querySelector('.scv-comp').classList.toggle('hidden')" class="text-left border border-line bg-brand-tint p-3 cursor-pointer hover:border-brand"><div class="font-mono-tech text-[10px] uppercase tracking-wider text-brand font-semibold">S.C.V. ▾</div><div class="font-mono-tech text-lg font-semibold text-brand">${formatMq(mqR(unitScv(u)))}</div></button><div class="border border-line p-3"><div class="font-mono-tech text-[10px] uppercase tracking-wider text-muted font-semibold">S.U.</div><div class="font-mono-tech text-lg font-semibold text-ink">${formatMq(mqR(unitSlp(u)))}</div></div></div><div class="scv-comp hidden border border-line bg-pearl p-3 text-xs leading-relaxed"><div>${scvCompText(u)}</div><div class="mt-2 font-semibold text-brand">S.C.V. · superficie commerciale vendibile = ${formatMq(mqR(unitScv(u)))}</div></div></div></div>`;
+      }).join('');
+    }
     function projectDataHtml(fl, views) {
       const box = 'border border-line bg-brand-tint p-3';
       const lab = 'font-mono-tech text-[10px] uppercase tracking-wider text-brand font-semibold mb-1.5';
@@ -1473,7 +1517,7 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
         top: () => `<h4>Come si calcola</h4><p>La Superficie Commerciale Vendibile (S.C.V.) è la superficie usata per stimare e vendere un immobile. Ogni parte viene misurata a sé e "pesata" con un coefficiente, perché un metro quadro di balcone o di cantina non vale quanto un metro quadro di abitazione.</p><ol><li>Si misura separatamente ogni componente: abitazione, balconi, cantina, box, sottotetto, giardino.</li><li>Si moltiplica ciascuna superficie per il suo coefficiente (tabella sotto).</li><li>Si sommano i risultati.</li></ol><div class="formula">S.C.V. = Σ (superficie del componente × coefficiente)</div>`,
         bottom: () => {
           let tot = 0;
-          const ex = SCV_EXAMPLE.map(([n, s, k]) => { const r = s * C(k); tot += r; return `<tr><td>${n}</td><td class="n">${fmt(s)}</td><td class="n">${pct(k)}</td><td class="n">${fmt(r)}</td></tr>`; }).join('');
+          const ex = scvExample().map(([n, s, k]) => { const r = s * C(k); tot += r; return `<tr><td>${n}</td><td class="n">${fmt(s)}</td><td class="n">${pct(k)}</td><td class="n">${fmt(r)}</td></tr>`; }).join('');
           return `<h4>Come si misura ogni componente</h4>
           <ul>
             <li><strong>Abitazione (${pct('vani_int')})</strong> — superficie interna dei locali più i muri. Muri interni e perimetrali si contano per intero; dei perimetrali si considera al massimo uno spessore di 50 cm (un muro di 60 cm conta come 50 cm).</li>
@@ -1494,7 +1538,7 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
           <table class="ex"><thead><tr><th>Componente</th><th class="n">Superficie</th><th class="n">Coeff.</th><th class="n">Risultato</th></tr></thead><tbody>${ex}<tr class="tot"><td colspan="3">S.C.V. totale</td><td class="n">${fmt(tot)}</td></tr></tbody></table>
           ${diffHtml()}<div class="note">${NORM_NOTE}</div>`;
         },
-        csvExtra: () => { let tot = 0; const r = [[], ['Esempio di calcolo'], ['Componente', 'Superficie (mq)', 'Coefficiente', 'Risultato (mq)']].concat(SCV_EXAMPLE.map(([n, s, k]) => { const v = s * C(k); tot += v; return [n, String(s).replace('.', ','), pct(k), v.toLocaleString('it-IT')]; })); r.push(['S.C.V. totale', '', '', tot.toLocaleString('it-IT')]); return r; },
+        csvExtra: () => { let tot = 0; const r = [[], ['Esempio di calcolo'], ['Componente', 'Superficie (mq)', 'Coefficiente', 'Risultato (mq)']].concat(scvExample().map(([n, s, k]) => { const v = s * C(k); tot += v; return [n, String(s).replace('.', ','), pct(k), v.toLocaleString('it-IT')]; })); r.push(['S.C.V. totale', '', '', tot.toLocaleString('it-IT')]); return r; },
         foot: 'S.C.V. = somma delle superfici di ogni componente moltiplicate per il rispettivo coefficiente.',
         file: 'Guida_SCV_Palazzo_San_Gaudenzio'
       },
@@ -1622,9 +1666,9 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
       const floors = PROJECT_FLOORS.filter(f => summaryBuilding === 'ALL' || f.building === summaryBuilding);
       document.getElementById('summary-groups').innerHTML = floors.map(f => {
         const us = unitsOf(f.id); const t = totals(us); const has = us.length > 0;
-        const rows = has ? us.map(u => `<tr class="border-t border-line"><td class="py-3 px-4 font-semibold text-sm text-ink">${u.name}</td><td class="py-3 px-4 text-right font-mono-tech text-sm whitespace-nowrap">${formatMq(unitScv(u))}</td><td class="py-3 px-4 text-right font-mono-tech text-sm whitespace-nowrap">${formatMq(unitSlp(u))}</td></tr>`).join('')
-          : `<tr class="border-t border-line"><td class="py-3 px-4 text-sm text-muted italic">Unità in definizione — dati dalle tavole di progetto</td><td class="py-3 px-4 text-right font-mono-tech text-sm text-muted">—</td><td class="py-3 px-4 text-right font-mono-tech text-sm text-muted">—</td></tr>`;
-        return `<div class="bento-card overflow-hidden">${cardHead(`${BUILDINGS[f.building].label} | ${f.label}`, '', BUILDINGS[f.building].label)}<div class="overflow-x-auto"><table class="w-full min-w-[520px] text-left border-collapse"><thead><tr><th class="${TH}">Appartamento</th><th class="${TH} text-right w-44">S.C.V.</th><th class="${TH} text-right w-44">S.U.</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="bg-brand-tint border-t border-line"><td class="py-3 px-4 font-semibold text-sm text-ink">Totale complessivo</td><td class="py-3 px-4 text-right font-mono-tech text-sm font-semibold text-brand whitespace-nowrap">${mqOrDash(t.scv, has)}</td><td class="py-3 px-4 text-right font-mono-tech text-sm font-semibold text-brand whitespace-nowrap">${mqOrDash(t.slp, has)}</td></tr></tfoot></table></div></div>`;
+        const rows = has ? us.map(u => `<tr class="border-t border-line"><td class="py-3 px-4 font-semibold text-sm text-ink align-top">${u.name}</td><td class="py-3 px-4 text-xs text-muted leading-relaxed">${scvCompText(u)}</td><td class="py-3 px-4 text-right font-mono-tech text-sm whitespace-nowrap align-top">${formatMq(unitScv(u))}</td><td class="py-3 px-4 text-right font-mono-tech text-sm whitespace-nowrap">${formatMq(unitSlp(u))}</td></tr>`).join('')
+          : `<tr class="border-t border-line"><td class="py-3 px-4 text-sm text-muted italic" colspan="2">Unità in definizione — dati dalle tavole di progetto</td><td class="py-3 px-4 text-right font-mono-tech text-sm text-muted">—</td><td class="py-3 px-4 text-right font-mono-tech text-sm text-muted">—</td></tr>`;
+        return `<div class="bento-card overflow-hidden">${cardHead(`Proposta progettuale | ${BUILDINGS[f.building].label} | ${pianoShort(f.label)}`, '', BUILDINGS[f.building].label)}<div class="overflow-x-auto"><table class="w-full min-w-[520px] text-left border-collapse"><thead><tr><th class="${TH} w-40">Appartamento</th><th class="${TH}">Composizione S.C.V.</th><th class="${TH} text-right w-44">S.C.V.</th><th class="${TH} text-right w-44">S.U.</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="bg-brand-tint border-t border-line"><td class="py-3 px-4 font-semibold text-sm text-ink" colspan="2">Totale complessivo</td><td class="py-3 px-4 text-right font-mono-tech text-sm font-semibold text-brand whitespace-nowrap">${mqOrDash(t.scv, has)}</td><td class="py-3 px-4 text-right font-mono-tech text-sm font-semibold text-brand whitespace-nowrap">${mqOrDash(t.slp, has)}</td></tr></tfoot></table></div></div>`;
       }).join('');
     }
 
@@ -1837,6 +1881,7 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
       renderProjectFilters();
       renderProjectGrid();
       renderBuildingSummaries();
+      renderUnits();
       renderScvComposition();
       renderSlpComposition();
       renderSummaryPills();
@@ -2011,6 +2056,10 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
       </body></html>`;
     }
 
+    function downloadTablesPdf() {
+      const a = document.createElement('a'); a.href = 'Tabelle_Palazzo_San_Gaudenzio.pdf'; a.download = 'Tabelle_Palazzo_San_Gaudenzio.pdf';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
     function downloadDossierPdf() {
       const a = document.createElement('a'); a.href = 'Dossier_Palazzo_San_Gaudenzio_provvisorio.pdf'; a.download = 'Dossier_Palazzo_San_Gaudenzio_provvisorio.pdf';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -2033,11 +2082,71 @@ function formatMq(n) { return `${Number(n).toLocaleString('it-IT', { maximumFrac
     }
 
     // Tutti i download passano dall'accordo di riservatezza
-    ['downloadDossierPdf', 'downloadInfoCsv', 'downloadInfoPdf', 'downloadActiveLightboxAsset', 'downloadSuperficiAttualiCsv', 'downloadSituazioneLocativaCsv', 'downloadExistingPlan', 'downloadProjectPlan'].forEach(n => {
+    ['downloadDossierPdf', 'downloadTablesPdf', 'downloadInfoCsv', 'downloadInfoPdf', 'downloadActiveLightboxAsset', 'downloadSuperficiAttualiCsv', 'downloadSituazioneLocativaCsv', 'downloadExistingPlan', 'downloadProjectPlan'].forEach(n => {
       const f = window[n]; if (typeof f !== 'function') return;
       window[n] = function (...args) { const self = this; requireNda(() => f.apply(self, args)); };
     });
 
+  </script>
+
+  <script>
+    // Sottomenu del menu in alto (come l'indice dei PDF). Su tablet e smartphone il primo tocco apre le sottovoci, il secondo apre il capitolo.
+    (function () {
+      var SUB = {
+        '#palazzo': [['Il Complesso', 'Complesso Immobiliare con Cortile'], ['I Punti di Forza', 'I punti di forza'], ['Galleria Fotografica', 'Galleria Fotografica']],
+        '#zona': [['Collegamenti con Milano', 'Centro di Milano'], ['Polo Europeo dei Microchip', 'Primo polo europeo'], ['Per Chi Acquista', 'Per chi acquista per abitare'], ['Storia e Cultura', 'Tra storia, cultura'], ['Una Città in Crescita', 'Una città in crescita']],
+        '#dati-metrature': [['Tabelle dello Stato di Fatto', 'Tabelle Riassuntive dello Stato di Fatto'], ['Situazione Locativa', 'Situazione locativa'], ['Superfici per Piano e Destinazione', 'Le Superfici Attuali'], ['Dati di Progetto', 'Tabelle riassuntive dati di progetto']]
+      };
+      var touch = window.matchMedia('(hover: none)').matches;
+      function findTarget(sec, text, n) {
+        var hs = sec.querySelectorAll('h2, h3, h4');
+        for (var i = 0; i < hs.length; i++) {
+          if (hs[i].textContent.replace(/\s+/g, ' ').trim().indexOf(text) === 0) {
+            if (!hs[i].id) hs[i].id = 'sub-' + sec.id + '-' + n;
+            return '#' + hs[i].id;
+          }
+        }
+        return null;
+      }
+      function build() {
+        Object.keys(SUB).forEach(function (href) {
+          var sec = document.querySelector(href); if (!sec) return;
+          var items = SUB[href].map(function (it, n) { var t = findTarget(sec, it[1], n + 1); return t ? [it[0], t] : null; }).filter(Boolean);
+          if (!items.length) return;
+          // menu desktop
+          var a = document.querySelector('header nav a[href="' + href + '"]');
+          if (a) {
+            var wrap = document.createElement('div'); wrap.className = 'navdd';
+            a.parentNode.insertBefore(wrap, a); wrap.appendChild(a);
+            a.insertAdjacentHTML('beforeend', '<span class="navdd-caret">▾</span>');
+            var menu = document.createElement('div'); menu.className = 'navdd-menu';
+            items.forEach(function (it) { var l = document.createElement('a'); l.href = it[1]; l.textContent = it[0]; l.addEventListener('click', function () { wrap.classList.remove('open'); }); menu.appendChild(l); });
+            wrap.appendChild(menu);
+            a.addEventListener('click', function (e) {
+              if (touch && !wrap.classList.contains('open')) {
+                e.preventDefault();
+                document.querySelectorAll('.navdd.open').forEach(function (o) { o.classList.remove('open'); });
+                wrap.classList.add('open');
+              } else { wrap.classList.remove('open'); }
+            });
+          }
+          // menu per smartphone
+          var m = document.querySelector('#mobileMenu a[href="' + href + '"]');
+          if (m) {
+            var box = document.createElement('div'); box.className = 'mob-sub hidden';
+            items.forEach(function (it) { var l = document.createElement('a'); l.href = it[1]; l.textContent = it[0]; l.className = 'block px-3 py-1.5 text-sm text-muted hover:bg-pearl'; l.addEventListener('click', toggleMobileMenu); box.appendChild(l); });
+            m.insertAdjacentElement('afterend', box);
+            m.insertAdjacentHTML('beforeend', ' <span class="navdd-caret">▾</span>');
+            m.onclick = function (e) {
+              if (box.classList.contains('hidden')) { e.preventDefault(); box.classList.remove('hidden'); }
+              else { toggleMobileMenu(); }
+            };
+          }
+        });
+        document.addEventListener('click', function (e) { if (!e.target.closest('.navdd')) document.querySelectorAll('.navdd.open').forEach(function (o) { o.classList.remove('open'); }); });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+    })();
   </script>
 </body>
 </html>
